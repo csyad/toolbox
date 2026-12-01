@@ -12,7 +12,7 @@ RESET="\033[0m"
 
 CONTAINER_NAME="navidrome_stat"
 IMAGE_NAME="stepaniah/navidrome-statistic:latest"
-BASE_DIR="/opt/docker/navidrome-stat"
+BASE_DIR="/opt/navidrome-stat"
 COMPOSE_FILE="$BASE_DIR/docker-compose.yml"
 ENV_FILE="$BASE_DIR/.env"
 DEFAULT_PORT="39421"
