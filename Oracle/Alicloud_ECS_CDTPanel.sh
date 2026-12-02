@@ -12,7 +12,7 @@ RESET="\033[0m"
 
 CONTAINER_NAME="Alicloud_ECS_CDTPanel"
 IMAGE_NAME="ghcr.io/gugetang/alicloud_ecs_cdtpanel:latest"
-BASE_DIR="/opt/docker/cdt-alicloud_ecs_cdtpanel"
+BASE_DIR="/opt/cdt-alicloud_ecs_cdtpanel"
 COMPOSE_FILE="$BASE_DIR/docker-compose.yml"
 
 # 检测依赖
