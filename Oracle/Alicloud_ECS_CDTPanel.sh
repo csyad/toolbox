@@ -139,11 +139,11 @@ services:
       CDT_DATA_DIR: /data
       CDT_PROXY_ONLY: "${proxy_only}"
     volumes:
-      - ${path_data_raw}:/data
+      - "${real_path_data}:/data"
 EOF
 
     echo -e "${YELLOW}正在通过 Docker Compose 启动 CDTPanel...${RESET}"
-    cd "$BASE_DIR" && docker compose up -d --force-recreate
+    (cd "$BASE_DIR" && docker compose up -d --force-recreate)
 
     echo -e "${YELLOW}等待容器初始化 (约3秒)...${RESET}"
     sleep 3
@@ -165,8 +165,7 @@ update_utils() {
         return
     fi
     echo -e "${YELLOW}正在从远端拉取 CDTPanel 最新镜像...${RESET}"
-    cd "$BASE_DIR" && docker compose pull
-    docker compose up -d --remove-orphans
+    (cd "$BASE_DIR" && docker compose pull && docker compose up -d --remove-orphans)
     echo -e "${GREEN}更新完成！容器已处于最新状态。${RESET}"
 }
 
@@ -177,7 +176,7 @@ uninstall_utils() {
     read -r confirm
     if [ "$confirm" = "y" ] || [ "$confirm" = "Y" ]; then
         if [ -f "$COMPOSE_FILE" ]; then
-            cd "$BASE_DIR" && docker compose down
+            (cd "$BASE_DIR" && docker compose down)
             echo -e "${GREEN}容器已停止并移除。${RESET}"
             echo -ne "${RED}【高风险】是否同时彻底删除本地全量挂载的数据目录 (${BASE_DIR})？(y/n): ${RESET}"
             read -r clean_data
@@ -192,15 +191,15 @@ uninstall_utils() {
     fi
 }
 
-start_utils() { cd "$BASE_DIR" && docker compose start && echo -e "${GREEN}容器已启动${RESET}"; }
-stop_utils() { cd "$BASE_DIR" && docker compose stop && echo -e "${YELLOW}容器已停止${RESET}"; }
-restart_utils() { cd "$BASE_DIR" && docker compose restart && echo -e "${GREEN}容器已重启${RESET}"; }
+start_utils() { (cd "$BASE_DIR" && docker compose start) && echo -e "${GREEN}容器已启动${RESET}"; }
+stop_utils() { (cd "$BASE_DIR" && docker compose stop) && echo -e "${YELLOW}容器已停止${RESET}"; }
+restart_utils() { (cd "$BASE_DIR" && docker compose restart) && echo -e "${GREEN}容器已重启${RESET}"; }
 logs_utils() { docker logs -f "$CONTAINER_NAME"; }
 
 show_info() {
     get_status_info
     echo -e "${GREEN}================================${RESET}"
-    echo -e "${YELLOW}当前状态       : $status"
+    echo -e "${YELLOW}当前状态       : $status${RESET}"
     echo -e "${YELLOW}镜像名称       : ${img_version}${RESET}"
     echo -e "${YELLOW}当前映射端口   : ${port_display}${RESET}"
     echo -e "${YELLOW}CDT_PROXY_ONLY : ${proxy_mode}${RESET}"
