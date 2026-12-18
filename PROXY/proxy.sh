@@ -349,6 +349,8 @@ while true; do
     echo -e "${YELLOW}[16] M-UI       代理面板${RESET}"
     echo -e "${YELLOW}[17] mihob      代理面板${RESET}"
     echo -e "${YELLOW}[18] 3X-UINode  代理面板${RESET}"
+    echo -e "${YELLOW}[19] SingUI     代理面板${RESET}"
+    echo -e "${YELLOW}[20] sbpanel    代理面板${RESET}"
     echo -e "${GREEN}[0]  返回${RESET}"
     echo -e "${GREEN}[x]  退出${RESET}"
     
@@ -373,6 +375,8 @@ while true; do
         16) bash <(curl -Ls https://raw.githubusercontent.com/RomanovCaesar/m-ui/main/install.sh) ; pause_return ;;
         17) bash <(curl -fsSL $(proxy_url "https://raw.githubusercontent.com/sistarry/toolbox/main/PROXY/mihob.sh")) ;;
         18) sh -c "$(curl -fsSL https://raw.githubusercontent.com/onlynode/3x-ui-node/main/install.sh)" ; pause_return ;;
+        19) curl -fsSL https://raw.githubusercontent.com/iCyrene093/SingUI/main/install.sh | sh ; pause_return ;;
+        20) bash <(curl -fsSL $(proxy_url "https://raw.githubusercontent.com/sistarry/toolbox/main/PROXY/sbpanel.sh")) ; pause_return ;;
         0) return ;;
         *) echo -e "${RED}无效选项${RESET}"; sleep 1 ;;
     esac
