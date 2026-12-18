@@ -14,6 +14,7 @@ while true; do
     echo -e "${GREEN}==============================${NC}"
     echo -e "${GREEN} 1. 国外VPS${NC}"
     echo -e "${GREEN} 2. 国内VPS${NC}"
+    echo -e "${GREEN} 3. DD Alpine${NC}"
     echo -e "${GREEN} 0. 退出${NC}"
     echo -e "${GREEN}==============================${NC}"
     echo -e -n "${GREEN} 请输入选项: ${NC}"
@@ -27,6 +28,10 @@ while true; do
         2)
             echo -e "\n${GREEN}开始DD...${NC}\n"
             curl -LO cdn.jsdelivr.net/gh/tabe-hodai/nori/nori.sh && sh nori.sh --cn
+            ;;
+        3)
+            echo -e "\n${GREEN}开始DD...${NC}\n"
+            curl -LO cdn.jsdelivr.net/gh/tabe-hodai/nori/nori.sh && sh nori.sh --alpine
             ;;
         0)
             exit 0
