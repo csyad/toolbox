@@ -517,7 +517,7 @@ execute_choice() {
         43) curl -L https://gitlab.com/spiritysdx/za/-/raw/main/ecs.sh -o ecs.sh && chmod +x ecs.sh && bash ecs.sh ;;
         44) curl -sL https://yabs.sh | bash ;;
         45) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/NetQuality.sh) ;;
-        46) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/IPQualitymi.sh) ;;
+        46) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/IPQuality.sh) ;;
         47) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/HardwareQuality.sh) ;;
         48) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/TcpQuality.sh) ;;
         49) curl https://raw.githubusercontent.com/ludashi2020/backtrace/main/install.sh -sSf | sh ;;
