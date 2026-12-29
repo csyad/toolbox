@@ -348,7 +348,7 @@ SUB_MENU[5]="60 应用管理|61 宝塔面板|62 1Panel面板|63 MCSManager游戏
 SUB_MENU[6]="67 NGINXV4反代✨|68 NGINXV6反代|69 Caddy反代|70 Acme申请证书|71 Lucky反代"
 SUB_MENU[7]="72 系统清理|73 重装系统|74 系统组件|75 开发环境|76 工作区管理|78 防火墙管理|79 Fail2ban|80 系统监控|81 添加SWAP|82 DNS管理|83 定时任务"
 SUB_MENU[8]="84 系统快照|85 系统恢复|86 本地备份|87 Rsync同步|89 Rclone备份|90 Croc文件传输|91 TGBot备份|92 压缩文件|93 解压文件"
-SUB_MENU[9]="100 GProxy加速|101 Cloudflare隧道|102 Aria2|103 yt-dlp|104 机场签到|105 AI检测|106 代理检测|107 容器检测|108 清理镜像卷|110 卸载探针"
+SUB_MENU[9]="100 GProxy加速|101 Cloudflare隧道|102 Aria2|103 yt-dlp|104 机场签到|105 qBittorrent|106 AI检测|107 代理检测|108 容器检测|109 清理镜像卷|110 卸载探针"
 SUB_MENU[10]="77 自动更新|88 更新工具箱|99 卸载工具箱"
 
 # 显示一级菜单
@@ -568,10 +568,11 @@ execute_choice() {
         102) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/Aria2.sh) ;;
         103) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/yt-dlp.sh) ;;
         104) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/toy/JCQD.sh) ;;
-		105) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/AI/AIcheck.sh) ;;
-        106) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/test.sh) ;;
-        107) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/Dockermo.sh) ;;
-        108) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/Dockerclear.sh) ;;
+        105) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/OS/qbittorrentos.sh) ;;
+		106) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/AI/AIcheck.sh) ;;
+        107) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/test.sh) ;;
+        108) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/Dockermo.sh) ;;
+        109) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/Docker/Dockerclear.sh) ;;
         110) bash <(smart_curl https://raw.githubusercontent.com/sistarry/toolbox/main/VPS/Agents.sh) ;;
 
         #  自动更新脚本
